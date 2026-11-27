@@ -1,3 +1,5 @@
+RESTART_STAGGERED_CHECKSUMS_BUG = True
+VERTVISC_OBC_STRESS_BUG = True
 
 ! Where appropriate, parameters use usually given in MKS units.
 
@@ -1003,3 +1005,5 @@ USE_HUYNH_STENCIL_BUG = True
 ADJUST_NET_FRESH_WATER_TO_ZERO = True !   [Boolean] default = False
                                       ! If true, adjusts the net fresh-water forcing seen by the ocean (including
                                       ! restoring) to zero.
+
+DEFINE_LAYOUT_ANSWER_DATE = 20261029
