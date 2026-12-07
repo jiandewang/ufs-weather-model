@@ -1,0 +1,42 @@
+
+### S2S tests ###
+
+#GEFS
+COMPILE | s2swa_32bit  | oneapi | -DAPP=S2SWA -D32BIT=ON -DCCPP_SUITES=FV3_GFS_v17_coupled_p8,FV3_GFS_v17_coupled_p8_ugwpv1 -DWARN_AS_ERROR=ON |          | fv3 |
+RUN | cpld_control_gefs                                 | - noaacloud derecho gaeac6 gaeac7 nimbus container | baseline |
+#RUN | cpld_nothr_gefs                                   | - noaacloud derecho container       |          |
+
+#GFS
+COMPILE | s2sw_32bit_pdlib | oneapi | -DAPP=S2SW -D32BIT=ON -DCCPP_SUITES=FV3_GFS_v17_coupled_p8_ugwpv1 -DPDLIB=ON -DUFS_TRACING=ON -DWARN_AS_ERROR=ON | - noaacloud | fv3 |
+RUN | cpld_control_gfsv17                               | - noaacloud                          | baseline |
+RUN | cpld_control_gfsv17_iau                           | - noaacloud container                | baseline | cpld_control_gfsv17
+
+#SFS
+COMPILE | s2s_32bit_sfs | oneapi | -DAPP=S2S -D32BIT=ON -DHYDRO=ON -DCCPP_SUITES=FV3_GFS_v17_coupled_p8_ugwpv1 | - noaacloud | fv3 |
+RUN | cpld_control_sfs                                  | - noaacloud                          | baseline |
+
+# DEBUG
+COMPILE | s2s_32bit_sfs_debug | oneapi | -DAPP=S2S -D32BIT=ON -DHYDRO=ON -DCCPP_SUITES=FV3_GFS_v17_coupled_p8_ugwpv1 -DDEBUG=ON | - noaacloud | fv3 |
+RUN | cpld_debug_sfs                                    | - noaacloud                          | baseline |
+
+COMPILE | s2sw_32bit_pdlib_debug | oneapi | -DAPP=S2SW -D32BIT=ON -DCCPP_SUITES=FV3_GFS_v17_coupled_p8_ugwpv1 -DPDLIB=ON -DDEBUG=ON | - noaacloud | fv3 |
+RUN | cpld_debug_gfsv17                                 | - noaacloud container                | baseline |
+
+COMPILE | s2sw | oneapi | -DAPP=S2SW -DCCPP_SUITES=FV3_GFS_v17_coupled_p8,FV3_GFS_v17_coupled_p8_ugwpv1 -DWARN_AS_ERROR=ON | - container | fv3 |
+RUN | cpld_control_c192_p8                              | - wcoss2 noaacloud derecho container | baseline |
+
+# CPLD LND
+COMPILE | s2swl | oneapi | -DAPP=S2SWL -DCCPP_SUITES=FV3_GFS_v17_coupled_p8,FV3_GFS_v17_coupled_p8_ugwpv1 -DWARN_AS_ERROR=ON | | fv3 |
+RUN | cpld_control_p8_lnd                               | - noaacloud wcoss2 derecho                  | baseline |
+
+# Waves and aerosol off for computing fluxes in mediator
+
+# Unstructured WW3 mesh
+COMPILE | s2sw_pdlib | oneapi | -DAPP=S2SW -DCCPP_SUITES=FV3_GFS_v17_coupled_p8_ugwpv1,FV3_coupled_lowres -DPDLIB=ON -DWARN_AS_ERROR=ON | - noaacloud | fv3 |
+RUN | cpld_control_c48_5deg                             |                                      | baseline |
+RUN | cpld_control_c12_9deg                             |                                      | baseline |
+
+
+COMPILE | hafs_mom6w | oneapi | -DAPP=HAFS-MOM6W -DREGIONAL_MOM6=ON -DCDEPS_INLINE=ON -DMOVING_NEST=ON -DCCPP_SUITES=FV3_HAFS_v1_gfdlmp_tedmf,FV3_HAFS_v1_gfdlmp_tedmf_nonsst,FV3_HAFS_v1_thompson,FV3_HAFS_v1_thompson_nonsst -D32BIT=ON -DWARN_AS_ERROR=ON | - noaacloud | fv3 |
+RUN | hafs_regional_storm_following_1nest_atm_ocn_wav_mom6    | - noaacloud            | baseline |
+
