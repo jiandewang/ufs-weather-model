@@ -1,0 +1,26 @@
+
+# Unstructured WW3 mesh
+COMPILE | s2sw_pdlib | oneapi | -DAPP=S2SW -DCCPP_SUITES=FV3_GFS_v17_coupled_p8_ugwpv1,FV3_coupled_lowres -DPDLIB=ON -DWARN_AS_ERROR=ON | - noaacloud | fv3 |
+RUN | cpld_restart_c12_9deg                             | - noaacloud container                |          | cpld_warmstart_c12_9deg
+
+### ATM tests ###
+
+### CDEPS Data Atmosphere tests ###
+COMPILE | datm_cdeps | oneapi | -DAPP=NG-GODAS -DWARN_AS_ERROR=ON | - wcoss2         | fv3 |
+RUN | datm_cdeps_control_cfsr                           | - wcoss2                             | baseline |
+
+### CDEPS Data Atmosphere tests with LND ###
+# May need to turn WARN_AS_ERROR OFF
+
+#############################
+### Gnu Tests ###############
+#############################
+
+### CCPP PROD tests ###
+
+### S2S tests ###
+
+# GFS
+COMPILE | s2sw_32bit_pdlib  | gnu | -DAPP=S2SW -D32BIT=ON -DCCPP_SUITES=FV3_GFS_v17_coupled_p8_ugwpv1 -DPDLIB=ON | + hera hercules ursa derecho container  | fv3 |
+RUN | cpld_control_gfsv17                               | + hera hercules ursa derecho container                 | baseline |
+
