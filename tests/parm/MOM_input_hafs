@@ -1,3 +1,5 @@
+RESTART_STAGGERED_CHECKSUMS_BUG = True
+VERTVISC_OBC_STRESS_BUG = True
 
 ! Where appropriate, parameters use usually given in MKS units.
 
